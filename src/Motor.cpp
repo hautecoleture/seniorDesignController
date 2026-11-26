@@ -1,7 +1,3 @@
-/*
-clock speed == 170MHz, for duty cycle
-
-*/
 #include <Arduino.h>
 #include "Motor.h"
 
@@ -10,12 +6,12 @@ namespace {
     constexpr uint32_t kPwmMax  = (1u << kPwmBits) - 1;
 }
 
-Motor::Motor(uint8_t pwmPin, uint8_t dirAPin,  uint8_t dirBPin, uint32_t pwmHz) 
-    : pwmPin_(pwmPin), dirAPin_(dirAPin), dirBPin_(dirBPin), pwmHz_(pwmHz) {}
+Motor::Motor(uint8_t pinPWM, uint8_t pinDirA,  uint8_t pinDirB, uint32_t pwmHz) 
+    : pinPWM_(pinPWM), pinDirA_(pinDirA), pinDirB_(pinDirB), pwmHz_(pwmHz) {}
 
 void Motor::begin() {
-    pinMode(dirAPin_, OUTPUT);
-    pinMode(dirBPin_, OUTPUT);
+    pinMode(pinDirA_, OUTPUT);
+    pinMode(pinDirB_, OUTPUT);
 
     analogWriteResolution(kPwmBits);    // global ** this should be its own thing
     analogWriteFrequency(pwmHz_);       // global ** the same
@@ -50,7 +46,7 @@ void Motor::update() {
 }
 
 void Motor::apply() {
-    digitalWrite(dirAPin_, current_ > 0.0f ? HIGH : LOW);
-    digitalWrite(dirBPin_, current_ < 0.0f ? HIGH : LOW);
-    analogWrite(pwmPin_, static_cast<uint32_t>(fabsf(current_) * kPwmMax + 0.5f));
+    digitalWrite(pinDirA_, current_ > 0.0f ? HIGH : LOW);
+    digitalWrite(pinDirB_, current_ < 0.0f ? HIGH : LOW);
+    analogWrite(pinPWM_, static_cast<uint32_t>(fabsf(current_) * kPwmMax + 0.5f));
 }
