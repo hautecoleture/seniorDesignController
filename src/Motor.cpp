@@ -17,8 +17,8 @@ void Motor::begin() {
     pinMode(dirAPin_, OUTPUT);
     pinMode(dirBPin_, OUTPUT);
 
-    analogWriteResolution(kPwmBits);    // global
-    analogWriteFrequency(pwmHz_);       // global
+    analogWriteResolution(kPwmBits);    // global ** this should be its own thing
+    analogWriteFrequency(pwmHz_);       // global ** the same
 
     stop();
     lastUpdate_ = millis();

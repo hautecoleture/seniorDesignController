@@ -3,13 +3,14 @@
 #include "Motor.h"
 
 // put function declarations here:
-Motor motor(PB3, PB5, PA10, 20000);
 
-// cycle: forward, stop, reverse, stop
+// cycle: forward, stop, reverse, stop ** led testing
 const float kTargets[] = {1.0f, 0.0f, -1.0f, 0.0f};
 const size_t kNumTargets = sizeof(kTargets) / sizeof(kTargets[0]);
 size_t idx = 0;
 uint32_t lastStep = 0, lastPrint = 0;
+
+Motor motor(PB3, PB5, PA10, 20000);
 
 void setup() {
 	Serial.begin(115200);
