@@ -1,42 +1,17 @@
 #include <Arduino.h>
+#include <LiquidCrystal.h>
 
-#include "Motor.h"
-
-// put function declarations here:
-
-// cycle: forward, stop, reverse, stop ** led testing
-const float kTargets[] = {1.0f, 0.0f, -1.0f, 0.0f};
-const size_t kNumTargets = sizeof(kTargets) / sizeof(kTargets[0]);
-size_t idx = 0;
-uint32_t lastStep = 0, lastPrint = 0;
-
-Motor motor(PB3, PB5, PA10, 20000);
+const int rs = PC11, en = PD2, d4 = PC10, d5 = PC12, d6 = PC2, d7 = PC3;
+LiquidCrystal lcd(rs, en, d4, d5, d6, d7);
 
 void setup() {
-	Serial.begin(115200);
-
-	// motor
-	motor.begin();
-  	motor.setRampRate(0.25f);
-  	motor.setTarget(kTargets[idx]);
-  	lastStep = millis();
+	lcd.begin(16, 2);
+	lcd.print("Hello world!");
 }
 
 void loop() {
-	// put your main code here, to run repeatedly:
-	motor.update();
-	const uint32_t now = millis();
-
-	if (now - lastStep >= 6000) {
-		lastStep = now;
-		idx = (idx + 1) % kNumTargets;
-		motor.setTarget(kTargets[idx]);
-	}
-
-	if (now - lastPrint >= 250) {
-		lastPrint = now;
-		Serial.println(motor.duty(), 3);
-	}
+	lcd.setCursor(0, 1);
+	lcd.print(millis() / 1000);
 }
 
 // put function definitions here:
