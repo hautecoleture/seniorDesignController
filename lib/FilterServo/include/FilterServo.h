@@ -10,16 +10,16 @@
 
 class FilterServo {
 public:
-    explicit FilterServo(uint32_t pin) : pin_(pin) {}
-    FilterServo(const FilterServo&) = delete;
-    FilterServo& operator=(const FilterServo&) = delete;
+  explicit FilterServo(uint32_t pin) : pin_(pin) {}
+  FilterServo(const FilterServo&) = delete;
+  FilterServo& operator=(const FilterServo&) = delete;
 
-    void begin()            { servo_.attach(pin_); }
-    void write(uint8_t deg) { servo_.write(deg); }
+  void begin()            { servo_.attach(pin_); }
+  void write(uint8_t deg) { servo_.write(deg); }
 
 private:
-    Servo servo_;
-    uint32_t pin_;
+  Servo servo_;
+  uint32_t pin_;
 };
 
 #endif  // FILTER_SERVO_H_

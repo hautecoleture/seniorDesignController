@@ -1,32 +1,35 @@
 #include <Arduino.h>
-#include <Servo.h>
 
 #include "Config.h"
 #include "Pins.h"
-#include "Motor.h"
+
+#include "Grinder.h"
 #include "FlipFilter.h"
 
 // Drivers
-Motor motor(kPinMotorPWM, kPinMotorA, kPinMotorB, kPwmBits);
+Motor motor(kPinMotorPwm, kPinMotorA, kPinMotorB, kPwmBits);
 FilterServo filterServo(kPinServo);
 
 // Behaviors
+Grinder grinder(motor);
 FlipFilter filter(filterServo);
 
 void setup() {
-	analogWriteResolution(kPwmBits);
-	analogWriteFrequency(kMotorPwmHz);
-	
-	motor.begin();
-	filterServo.begin();
-	filter.begin();
+  analogWriteResolution(kPwmBits);
+  analogWriteFrequency(kPwmHz);
+
+  motor.begin();
+  grinder.begin();
+  filterServo.begin();
+  filter.begin();
 }
 
 void loop() {
-	motor.update();
-	filter.update();
+  motor.update();
+  grinder.update();
+  filter.update();
 
-	if (digitalRead(USER_BTN) == HIGH) {
-		filter.start(); 
-	}
+  if (digitalRead(USER_BTN) == HIGH) {
+    filter.start(); 
+  }
 }

@@ -1,6 +1,6 @@
 /**
  * @file Pins.h
- * @brief Pin assignments and hardware settings for the Nucleo-G474RE.
+ * @brief Pin assignments for the Nucleo-G474RE.
  *
  * ST morpho headers (verify against UM2505 CN7/CN10 tables).
  * (D0)/(D1) = second connection to the same pin.
@@ -64,7 +64,7 @@
 
 #include <Arduino.h>
 
-constexpr uint32_t kPinMotorPWM = PB3;  // CN10-31
+constexpr uint32_t kPinMotorPwm = PB3;  // CN10-31
 constexpr uint32_t kPinMotorA   = PB5;  // CN10-29
 constexpr uint32_t kPinMotorB   = PA10; // CN10-33
 constexpr uint32_t kPinServo    = PC11; //  CN7-2
