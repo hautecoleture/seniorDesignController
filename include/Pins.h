@@ -59,14 +59,14 @@
  *   PC13        User button B1 (reads HIGH when pressed).
  *   PC14, PC15  32 kHz crystal.   PF0, PF1  24 MHz crystal.
  */
-#ifndef PINS_H
-#define PINS_H
+#ifndef PINS_H_
+#define PINS_H_
 
 #include <Arduino.h>
 
-constexpr uint16_t pinMotorPWM  = PB3;  // CN10-31
-constexpr uint16_t pinMotorA    = PB5;  // CN10-29
-constexpr uint16_t pinMotorB    = PA10; // CN10-33
-constexpr uint16_t pinServo     = PC11; //  CN7-2
+constexpr uint32_t kPinMotorPWM = PB3;  // CN10-31
+constexpr uint32_t kPinMotorA   = PB5;  // CN10-29
+constexpr uint32_t kPinMotorB   = PA10; // CN10-33
+constexpr uint32_t kPinServo    = PC11; //  CN7-2
 
-#endif
+#endif  // PINS_H_

@@ -1,25 +1,21 @@
-/*
-clock speed == 170MHz, for duty cycle
-
-*/
+/**
+ * @file Motor.cpp
+ *
+ * Direction encoding (verify against your driver's truth table):
+ *   A=HIGH, B=LOW  -> forward
+ *   A=LOW,  B=HIGH -> reverse
+ *   A=LOW,  B=LOW  -> coast (outputs off)
+ */
 #include <Arduino.h>
 #include "Motor.h"
 
-namespace {
-    constexpr uint32_t kPwmBits = 12;
-    constexpr uint32_t kPwmMax  = (1u << kPwmBits) - 1;
-}
-
-Motor::Motor(uint16_t pwmPin, uint16_t dirAPin,  uint16_t dirBPin, uint32_t pwmHz) 
-    : pwmPin_(pwmPin), dirAPin_(dirAPin), dirBPin_(dirBPin), pwmHz_(pwmHz) {}
+Motor::Motor(uint32_t pwmPin, uint32_t dirAPin, uint32_t dirBPin, uint32_t pwmBits) 
+    : pwmPin_(pwmPin), dirAPin_(dirAPin), dirBPin_(dirBPin),
+    pwmMax_((1u << pwmBits) - 1) {}
 
 void Motor::begin() {
     pinMode(dirAPin_, OUTPUT);
     pinMode(dirBPin_, OUTPUT);
-
-    analogWriteResolution(kPwmBits);    // global ** this should be its own thing
-    analogWriteFrequency(pwmHz_);       // global ** the same
-
     stop();
     lastUpdate_ = millis();
 }
@@ -45,12 +41,19 @@ void Motor::update() {
     const float err = target_ - current_;
     if (err == 0.0f) return;
 
-    current_ = (fabsf(err) <= maxStep) ? target_ : current_ + copysignf(maxStep, err);
+    if (fabs(err) <= maxStep) {
+        current_ = target_;
+    } else {
+        current_ += copysign(maxStep, err);
+    }
     apply();
 }
 
 void Motor::apply() {
     digitalWrite(dirAPin_, current_ > 0.0f ? HIGH : LOW);
     digitalWrite(dirBPin_, current_ < 0.0f ? HIGH : LOW);
-    analogWrite(pwmPin_, static_cast<uint32_t>(fabsf(current_) * kPwmMax + 0.5f));
+
+    const uint32_t level = 
+        static_cast<uint32_t>(fabsf(current_) * pwmMax_ + 0.5f);
+    analogWrite(pwmPin_, level);
 }

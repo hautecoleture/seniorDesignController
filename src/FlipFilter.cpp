@@ -2,29 +2,29 @@
 #include "FlipFilter.h"
 
 namespace {
-    struct Step { uint8_t angle; uint16_t holdMs; };
-}
+struct Step { uint8_t angle; uint16_t holdMs; };
 
-constexpr Step flipSteps[] = {
+constexpr Step kFlipSteps[] = {
     { 0,    750},
     {40,    300},   { 0,    300},
     {40,    300},   { 0,    300},
     {40,    300},   { 0,    800},
 };
-constexpr uint8_t numSteps = sizeof(flipSteps)/sizeof(flipSteps[0]);
-constexpr uint8_t homeAngle = 180;
+constexpr uint8_t kNumSteps = sizeof(kFlipSteps)/sizeof(kFlipSteps[0]);
+constexpr uint8_t kHomeAngle = 180;
+}   // namespace
 
-FlipFilter::FlipFilter(Servo& servo) : servo_(servo) {};
+FlipFilter::FlipFilter(FilterServo& servo) : filterServo_(servo) {}
 
 void FlipFilter::begin() {
-    servo_.write(homeAngle);
+    filterServo_.write(kHomeAngle);
 }
 
 void FlipFilter::start() {
     if (busy_) return;
     busy_ = true;
     step_ = 0;
-    servo_.write(flipSteps[0].angle);
+    filterServo_.write(kFlipSteps[0].angle);
     stepStart_ = millis();
 }
 
@@ -32,13 +32,13 @@ void FlipFilter::update() {
     if (!busy_) return;
 
     const uint32_t now = millis();
-    if (now - stepStart_ < flipSteps[step_].holdMs) return;
+    if (now - stepStart_ < kFlipSteps[step_].holdMs) return;
 
-    if (++step_ >= numSteps) {
-        servo_.write(homeAngle);
+    if (++step_ >= kNumSteps) {
+        filterServo_.write(kHomeAngle);
         busy_ = false;
         return;
     }
-    servo_.write(flipSteps[step_].angle);
+    filterServo_.write(kFlipSteps[step_].angle);
     stepStart_ = now;
 }

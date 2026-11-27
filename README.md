@@ -1,0 +1,1 @@
+Did my best to follow the Google C++ Styling guide, found [here](https://google.github.io/styleguide/cppguide.html).
