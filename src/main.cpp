@@ -4,6 +4,7 @@
 
 // put function declarations here:
 
+// test code
 // cycle: forward, stop, reverse, stop ** led testing
 const float kTargets[] = {1.0f, 0.0f, -1.0f, 0.0f};
 const size_t kNumTargets = sizeof(kTargets) / sizeof(kTargets[0]);
