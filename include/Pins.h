@@ -64,14 +64,9 @@
 
 #include <Arduino.h>
 
-// Motor PWM pin
-constexpr uint16_t pinMotorPWM  = PB3;
-// Motor Direction A pin
-constexpr uint16_t pinMotorA    = PB5;
-// Motor Directoin B Pin
-constexpr uint16_t pinMotorB    = PA10;
-
-// Servo pin
-constexpr uint16_t pinServo     = PC11;
+constexpr uint16_t pinMotorPWM  = PB3;  // CN10-31
+constexpr uint16_t pinMotorA    = PB5;  // CN10-29
+constexpr uint16_t pinMotorB    = PA10; // CN10-33
+constexpr uint16_t pinServo     = PC11; //  CN7-2
 
 #endif
