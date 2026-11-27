@@ -1,8 +1,11 @@
 #include <Arduino.h>
+#include <Servo.h>
 
 #include "Motor.h"
+#include "FlipFilter.h"
 
 // put function declarations here:
+
 
 // test code
 // cycle: forward, stop, reverse, stop ** led testing
@@ -11,7 +14,12 @@ const size_t kNumTargets = sizeof(kTargets) / sizeof(kTargets[0]);
 size_t idx = 0;
 uint32_t lastStep = 0, lastPrint = 0;
 
+// motor object
 Motor motor(PB3, PB5, PA10, 20000);
+
+// servo object
+Servo servo;
+FlipFilter filterServo(servo);
 
 void setup() {
 	Serial.begin(115200);
@@ -21,10 +29,19 @@ void setup() {
   	motor.setRampRate(0.25f);
   	motor.setTarget(kTargets[idx]);
   	lastStep = millis();
+
+	// servo
+	pinMode(USER_BTN, INPUT);
+	servo.attach(PC11);
+	filterServo.begin();
 }
 
 void loop() {
-	// put your main code here, to run repeatedly:
+	filterServo.update();
+	if (digitalRead(USER_BTN) == HIGH) {
+		filterServo.start(); 
+	}
+
 	motor.update();
 	const uint32_t now = millis();
 
