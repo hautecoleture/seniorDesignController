@@ -13,7 +13,7 @@ public:
      * @param pwmHz PWM frequency. Note that this applies to ALL analogWrite pins.
      **/
 
-    explicit Motor(uint8_t pwmPin, uint8_t dirAPin, uint8_t dirBPin, uint32_t pwmHz);
+    explicit Motor(uint16_t pwmPin, uint16_t dirAPin, uint16_t dirBPin, uint32_t pwmHz);
     
     void begin();
     void update();
@@ -24,7 +24,7 @@ public:
 private:
     void apply();
 
-    uint8_t pwmPin_, dirAPin_, dirBPin_;
+    uint16_t pwmPin_, dirAPin_, dirBPin_;
     uint32_t pwmHz_;
 
     float target_ = 0.0f;

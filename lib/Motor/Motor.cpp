@@ -10,7 +10,7 @@ namespace {
     constexpr uint32_t kPwmMax  = (1u << kPwmBits) - 1;
 }
 
-Motor::Motor(uint8_t pwmPin, uint8_t dirAPin,  uint8_t dirBPin, uint32_t pwmHz) 
+Motor::Motor(uint16_t pwmPin, uint16_t dirAPin,  uint16_t dirBPin, uint32_t pwmHz) 
     : pwmPin_(pwmPin), dirAPin_(dirAPin), dirBPin_(dirBPin), pwmHz_(pwmHz) {}
 
 void Motor::begin() {

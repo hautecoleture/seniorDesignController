@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <Servo.h>
 
+#include "Pins.h"
 #include "Motor.h"
 #include "FlipFilter.h"
 
@@ -15,7 +16,7 @@ size_t idx = 0;
 uint32_t lastStep = 0, lastPrint = 0;
 
 // motor object
-Motor motor(PB3, PB5, PA10, 20000);
+Motor motor(pinMotorPWM, pinMotorA, pinMotorB, 20000);
 
 // servo object
 Servo servo;
@@ -32,7 +33,7 @@ void setup() {
 
 	// servo
 	pinMode(USER_BTN, INPUT);
-	servo.attach(PC11);
+	servo.attach(pinServo);
 	filterServo.begin();
 }
 
