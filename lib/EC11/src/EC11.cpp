@@ -4,6 +4,8 @@
  * Rotation state = (A << 1) | B. One detent is a full cycle that rests at 11:
  *    CW: 11 10 00 01 11   (3 2 0 1 3)
  *   CCW: 11 01 00 10 11   (3 1 0 2 3)
+ * 
+ * This is probably the most difficult one to grasp. 
  */
 #include <Arduino.h>
 #include "EC11.h"
@@ -21,8 +23,6 @@ constexpr int8_t kTransition[16] = {
 };
 constexpr uint8_t kRestState = 0b11;
 constexpr int8_t kStepsPerDetent = 4;  // 2 on half-cycle EC11 variants.
-
-// Typical EC11 switch bounce is a few ms; 20 ms leaves margin.
 constexpr uint32_t kDebounceMs = 20;
 }  // namespace
 
@@ -35,8 +35,6 @@ void EC11::begin() {
   pinMode(pinB_, INPUT);
   pinMode(pinSw_, INPUT);
 
-  // Seed from the real pins so the first update() sees no fake rotation,
-  // and a switch held at boot doesn't count as a press.
   prevState_ = readState();
   swLastRaw_ = swStable_ = readSwitch();
   swChangedAt_ = millis();
