@@ -64,14 +64,22 @@
 
 #include <Arduino.h>
 
-constexpr uint32_t kPinMotorPwm = PB3;  // CN10-31
-constexpr uint32_t kPinMotorA   = PB5;  // CN10-29
-constexpr uint32_t kPinMotorB   = PA10; // CN10-33
+constexpr uint32_t kPinMotorPwm = PB14; // CN10-28
+constexpr uint32_t kPinMotorA   = PB15; // CN10-26
+constexpr uint32_t kPinMotorB   = PB13; // CN10-30
 
 constexpr uint32_t kPinServo    = PC11; //  CN7-2
 
-constexpr uint32_t kPinButtonA  = PB15; // CN10-16
-constexpr uint32_t kPinButtonSw = PB14;  // CN10-24
-constexpr uint32_t kPinButtonB  = PB13; // CN10-18
+constexpr uint32_t kPinButtonA  = PA10; // CN10-33
+constexpr uint32_t kPinButtonSw = PC4;  // CN10-35
+constexpr uint32_t kPinButtonB  = PC5;  // CN10-37
+
+constexpr uint32_t kPinRs       = PC7;  // CN10-19
+constexpr uint32_t kPinEn       = PA9;  // CN10-21
+constexpr uint32_t kPinD4       = PA8;  // CN10-23
+constexpr uint32_t kPinD5       = PB10; // CN10-25
+constexpr uint32_t kPinD6       = PB4;  // CN10-27
+constexpr uint32_t kPinD7       = PB5;  // CN10-29
+
 
 #endif  // PINS_H_
