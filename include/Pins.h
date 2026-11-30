@@ -70,8 +70,8 @@ constexpr uint32_t kPinMotorB   = PA10; // CN10-33
 
 constexpr uint32_t kPinServo    = PC11; //  CN7-2
 
-constexpr uint32_t kPinButtonA  = PB12; // CN10-16
-constexpr uint32_t kPinButtonB  = PB11; // CN10-18
-constexpr uint32_t kPinButtonSw = PB1;  // CN10-24
+constexpr uint32_t kPinButtonA  = PB15; // CN10-16
+constexpr uint32_t kPinButtonSw = PB14;  // CN10-24
+constexpr uint32_t kPinButtonB  = PB13; // CN10-18
 
 #endif  // PINS_H_

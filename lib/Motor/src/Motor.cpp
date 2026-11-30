@@ -1,10 +1,11 @@
 /**
  * @file Motor.cpp
  *
- * Direction encoding (verify against your driver's truth table):
+ * Direction encoding (VNH5019 INA/INB; verify against its datasheet):
  *   A=HIGH, B=LOW  -> forward
  *   A=LOW,  B=HIGH -> reverse
- *   A=LOW,  B=LOW  -> coast (outputs off)
+ *   A=LOW,  B=LOW  -> brake to GND (low-side switches on), not coast.
+ * The VNH5019 also brakes during each PWM off-time.
  */
 #include <Arduino.h>
 #include "Motor.h"
