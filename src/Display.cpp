@@ -15,7 +15,6 @@ void Display::begin() {
 }
 
 void Display::update() {
-  // LiquidCrystal blocks for ~100 us per character, so only redraw on change.
   if (!dirty_) return;
   lcd_.setCursor(0, 0);
   lcd_.print(line1_);
@@ -52,7 +51,6 @@ void Display::setLines(const char* top, const char* bottom) {
   padInto(newLine1, top);
   padInto(newLine2, bottom);
 
-  // Skip the redraw if nothing changed, so callers can show...() every loop.
   if (strcmp(newLine1, line1_) == 0 && strcmp(newLine2, line2_) == 0) return;
 
   memcpy(line1_, newLine1, sizeof(line1_));

@@ -2,23 +2,12 @@
 #include "Grinder.h"
 
 namespace {
-/**
- * Each step sets a motor target and ramp rate; Motor::update() ramps toward
- * the target. holdMs is measured from when the step is commanded, so it
- * includes ramp time.
- *
- * Reduced duty for testing; the old UNO sketch ran at 1.0.
- */
-// duty: -1 to 1. holdMs: ms. rampRate: duty change per second (1.0 = 0 to
-// full in 1 s). A step's ramp must finish within its hold, or the next step
-// starts before the motor reaches the target.
+
 struct Step { float duty; uint16_t holdMs; float rampRate; };
+
 constexpr float kDutyOff    = 0.0f;
 constexpr float kDutyMax    = 0.7f;
-// Soft start: 0 to kDutyMax in 1 s, then 0.5 s at speed. Tied to kDutyMax
-// so the ramp time stays 1 s when the duty is retuned.
 constexpr float kUpRamp     = kDutyMax / 1.0f;
-// Fast enough that every cycle step reaches its target in under 0.1 s.
 constexpr float kCycleRamp  = 10.0f;
 constexpr float kDownRamp   = 10.0f;
 // THESE MAY NEED TO BE TUNED!!
@@ -32,7 +21,6 @@ constexpr Step kCycle[] = {
 constexpr Step kSpinDown = {  kDutyOff, 500 , kDownRamp};
 constexpr uint8_t kCycleLen = sizeof(kCycle)/sizeof(kCycle[0]);
 
-// Maps a flat step index to spin-up, a repeating cycle step, or spin-down.
 const Step& stepAt(uint16_t i, uint16_t numSteps) {
   if (i == 0)  return kSpinUp;
   if (i == numSteps - 1) return kSpinDown;

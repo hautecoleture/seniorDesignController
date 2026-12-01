@@ -64,8 +64,8 @@
 
 #include <Arduino.h>
 
-constexpr uint32_t kPinMotorPwm = PB14; // CN10-28
 constexpr uint32_t kPinMotorA   = PB15; // CN10-26
+constexpr uint32_t kPinMotorPwm = PB14; // CN10-28
 constexpr uint32_t kPinMotorB   = PB13; // CN10-30
 
 constexpr uint32_t kPinServo    = PC11; //  CN7-2
