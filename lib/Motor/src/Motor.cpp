@@ -55,7 +55,7 @@ void Motor::apply() {
   digitalWrite(dirAPin_, current_ > 0.0f ? HIGH : LOW);
   digitalWrite(dirBPin_, current_ < 0.0f ? HIGH : LOW);
 
-  const uint32_t level = 
+  const uint32_t level =
     static_cast<uint32_t>(fabsf(current_) * pwmMax_ + 0.5f);
   analogWrite(pwmPin_, level);
 }

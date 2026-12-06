@@ -11,22 +11,23 @@ constexpr float kUpRamp     = kDutyMax / 1.0f;
 constexpr float kCycleRamp  = 10.0f;
 constexpr float kDownRamp   = 10.0f;
 // THESE MAY NEED TO BE TUNED!!
-constexpr Step kSpinUp = {kDutyMax, 1500,  kUpRamp};
-constexpr Step kCycle[] = { 
-  {  kDutyOff, 500 , kCycleRamp},
+constexpr Step kSpinUp = {kDutyMax, 1500, kUpRamp};
+constexpr Step kCycle[] = {
+  {  kDutyOff, 500,  kCycleRamp},
   { -kDutyMax, 1000, kCycleRamp},
-  {  kDutyOff, 500 , kCycleRamp},
+  {  kDutyOff, 500,  kCycleRamp},
   {  kDutyMax, 3000, kCycleRamp},
 };
-constexpr Step kSpinDown = {  kDutyOff, 500 , kDownRamp};
-constexpr uint8_t kCycleLen = sizeof(kCycle)/sizeof(kCycle[0]);
+constexpr Step kSpinDown = {kDutyOff, 500, kDownRamp};
+constexpr uint8_t kCycleLen = sizeof(kCycle) / sizeof(kCycle[0]);
 
 const Step& stepAt(uint16_t i, uint16_t numSteps) {
-  if (i == 0)  return kSpinUp;
+  if (i == 0) return kSpinUp;
   if (i == numSteps - 1) return kSpinDown;
   return kCycle[(i - 1) % kCycleLen];
 }
-}   // namespace
+
+}  // namespace
 
 Grinder::Grinder(Motor& motor) : motor_(motor) {}
 

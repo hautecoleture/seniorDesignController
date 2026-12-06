@@ -4,8 +4,8 @@
  * Rotation state = (A << 1) | B. One detent is a full cycle that rests at 11:
  *    CW: 11 10 00 01 11   (3 2 0 1 3)
  *   CCW: 11 01 00 10 11   (3 1 0 2 3)
- * 
- * This is probably the most difficult one to grasp. 
+ *
+ * This is probably the most difficult one to grasp.
  */
 #include <Arduino.h>
 #include "EC11.h"
