@@ -28,20 +28,6 @@ single-file Arduino UNO sketch used during prototyping.
 | EC11 rotary encoder (manufacturer unknown; closest match: [Bourns PEC11L](https://www.bourns.com/docs/Product-Datasheets/PEC11L.pdf)) | User input |
 | TINSHARP [TC1602A-01T 16x2 LCD](https://cdn-shop.adafruit.com/datasheets/TC1602A-01T.pdf) | Display |
 
-### Pin assignments
-
-Defined in `include/Pins.h`.
-
-| Signal | Pin | Header |
-|---|---|---|
-| Motor PWM | PB3 | CN10-31 |
-| Motor A | PB5 | CN10-29 |
-| Motor B | PA10 | CN10-33 |
-| Servo | PC11 | CN7-2 |
-| Encoder A | PB12 | CN10-16 |
-| Encoder B | PB11 | CN10-18 |
-| Encoder switch | PB1 | CN10-24 |
-
 ## Building and uploading
 
 Built with [PlatformIO](https://platformio.org/) using the STM32duino
