@@ -1,5 +1,7 @@
 # Coffee Machine Design Project
 
+[![STM32 Nucleo CI](https://github.com/hautecoleture/seniorDesignController/actions/workflows/platformio.yml/badge.svg)](https://github.com/hautecoleture/seniorDesignController/actions/workflows/platformio.yml)
+
 Firmware for the one-touch coffee grinder subassembly built for ME 574
 (Applied Engineering Design) at Kansas State University. It runs on an
 STM32 NUCLEO-G474RE and is a modular, non-blocking rewrite of the
