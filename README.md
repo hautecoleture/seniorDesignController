@@ -13,7 +13,7 @@ single-file Arduino UNO sketch used during prototyping.
 - **Filter flip:** a servo flips and shakes the filter to dump grounds.
 - **User input:** an EC11 rotary encoder with push switch for menu
   navigation and selection.
-- **Display:** a 16x2 character LCD *(in progress)*.
+- **Display:** a 16x2 character LCD.
 
 ## Hardware
 
