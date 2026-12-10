@@ -16,8 +16,6 @@ void BrewCycle::start(const CupSize& cup) {
 }
 
 void BrewCycle::stop() {
-  // Only the grinder is dangerous to leave running. If the filter is mid-
-  // shake it finishes on its own and returns home.
   grinder_.stop();
   stage_ = Stage::kIdle;
 }
@@ -25,7 +23,7 @@ void BrewCycle::stop() {
 void BrewCycle::update() {
   const uint32_t now = millis();
 
-  // Each stage waits for its own end condition, then starts the next one.
+  // each stage waits for its own end condition, then starts the next one
   switch (stage_) {
     case Stage::kIdle:
       break;

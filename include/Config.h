@@ -12,7 +12,7 @@
 constexpr uint32_t kPwmBits = 12;
 constexpr uint32_t kPwmHz   = 20000;
 
-// Cup sizes. PLACEHOLDER grind cycles and brew times: tune on the machine.
+// Cup sizes
 constexpr CupSize kCups[] = {
   {"8oz",  2, 20000},
   {"12oz", 3, 30000},

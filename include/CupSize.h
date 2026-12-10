@@ -11,9 +11,9 @@
 #include <stdint.h>
 
 struct CupSize {
-  const char* label;    // Menu text, e.g. "12oz". Keep it short: 3 fit on 16.
-  uint8_t grindCycles;  // Burst cycles for Grinder::start().
-  uint32_t brewMs;      // Time spent in the brewing stage.
+  const char* label;    // menu text, e.g. "12oz"
+  uint8_t grindCycles;  // burst cycles for Grinder::start()
+  uint32_t brewMs;      // time spent in the brewing stage
 };
 
 #endif  // CUP_SIZE_H_

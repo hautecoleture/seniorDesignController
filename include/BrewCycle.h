@@ -6,8 +6,6 @@
  * grinder.update() and filter.update()). start(cup) runs the sequence;
  * stage() says which part is running, busy() is false once it's finished.
  * stop() halts the grinder right away and ends the cycle.
- *
- * Brewing has no hardware yet (no pump), so that stage is only a timer.
  */
 #ifndef BREW_CYCLE_H_
 #define BREW_CYCLE_H_

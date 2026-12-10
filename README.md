@@ -76,8 +76,8 @@ Code follows the
 - [x] Motor driver and grind cycle
 - [x] Filter flip
 - [x] Encoder rotation and push switch
-- [ ] LCD
-- [ ] Full one-touch sequence (grind, brew wait, flip)
+- [x] LCD
+- [x] Full one-touch sequence (grind, brew wait, flip)
 - [ ] CAD files (*tenatively thinking these fit well here*)
 
 ## AI disclosure

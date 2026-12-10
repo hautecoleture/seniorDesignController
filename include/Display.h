@@ -39,7 +39,7 @@ private:
   uint8_t numCups_;
   char line1_[kCols + 1] = {};  // +1 for the '\0' that ends a C string.
   char line2_[kCols + 1] = {};
-  bool dirty_ = false;          // Text changed since update() last drew it.
+  bool dirty_ = false;          // text changed since update() last drew it.
 };
 
 #endif  // DISPLAY_H_

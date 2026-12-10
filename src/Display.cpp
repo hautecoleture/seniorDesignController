@@ -23,9 +23,6 @@ void Display::showReady() {
 }
 
 void Display::showCupMenu(uint8_t selected) {
-  // Builds e.g. "8oz [12oz] 16oz". strncat is limited to the space left, so
-  // longer labels get cut off at 16 columns instead of overrunning the
-  // buffer. An out-of-range `selected` just shows no brackets.
   char menu[kCols + 1] = {};
   for (uint8_t i = 0; i < numCups_; ++i) {
     if (i > 0) strncat(menu, " ", kCols - strlen(menu));
@@ -54,9 +51,6 @@ void Display::setLines(const char* top, const char* bottom) {
 }
 
 void Display::padInto(char* line, const char* text) {
-  // Pad to the full width so a redraw overwrites all of the old text; that
-  // avoids clear(), which blocks for 2 ms and flickers. Stop reading text at
-  // its '\0': anything past it isn't part of the string.
   bool ended = false;
   for (uint8_t i = 0; i < kCols; ++i) {
     if (text[i] == '\0') ended = true;
