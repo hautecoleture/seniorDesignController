@@ -4,8 +4,8 @@
  * Rotation state = (A << 1) | B. One detent is a full cycle that rests at 11:
  *    CW: 11 10 00 01 11   (3 2 0 1 3)
  *   CCW: 11 01 00 10 11   (3 1 0 2 3)
- * 
- * This is probably the most difficult one to grasp. 
+ *
+ * This is probably the most difficult one to grasp.
  */
 #include <Arduino.h>
 #include "EC11.h"
@@ -73,7 +73,7 @@ void EC11::updateRotation() {
   subSteps_ += kTransition[(prevState_ << 2) | state];
   prevState_ = state;
 
-  // Count only at the detent. Resetting there also drops partial cycles
+  // count only at the detent -- resetting there also drops partial cycles
   // (a nudge that springs back, or a missed step) so counts stay in sync.
   if (state == kRestState) {
     if (subSteps_ >= kStepsPerDetent) {
@@ -89,13 +89,13 @@ void EC11::updateButton() {
   const uint32_t now = millis();
   const bool raw = readSwitch();
 
-  // Any change restarts the timer; a level is accepted only once it has
+  // any change restarts the timer; a level is accepted only once it has
   // held for kDebounceMs.
   if (raw != swLastRaw_) {
     swLastRaw_ = raw;
     swChangedAt_ = now;
   } else if (raw != swStable_ && now - swChangedAt_ >= kDebounceMs) {
     swStable_ = raw;
-    if (swStable_) pressed_ = true;  // Press edge only, not release.
+    if (swStable_) pressed_ = true;  // press edge only, not release
   }
 }

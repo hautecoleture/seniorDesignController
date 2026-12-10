@@ -12,16 +12,18 @@
 
 #include <stdint.h>
 #include "CharLcd.h"
+#include "CupSize.h"
 
 class Display {
 public:
-  explicit Display(CharLcd& lcd);
+  // `cups` is the cup-size table (kCups); it must outlive the Display.
+  explicit Display(CharLcd& lcd, const CupSize* cups, uint8_t numCups);
   void begin();
   void update();
 
   // "Ready. Turn the" / "dial to begin."
   void showReady();
-  // "Select Cup Size:" / "8oz [12oz] 16oz", brackets on `selected`.
+  // "Select Cup Size:" / "8oz [12oz] 16oz", brackets on cups[selected].
   void showCupMenu(uint8_t selected);
   // `status` on line 1 (cut to 16 characters), line 2 blank.
   void showStatus(const char* status);
@@ -33,9 +35,11 @@ private:
   static void padInto(char* line, const char* text);
 
   CharLcd& lcd_;
+  const CupSize* cups_;
+  uint8_t numCups_;
   char line1_[kCols + 1] = {};  // +1 for the '\0' that ends a C string.
   char line2_[kCols + 1] = {};
-  bool dirty_ = false;          // Text changed since update() last drew it.
+  bool dirty_ = false;          // text changed since update() last drew it.
 };
 
 #endif  // DISPLAY_H_

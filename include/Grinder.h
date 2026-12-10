@@ -4,7 +4,7 @@
  *        sequence of duty setpoints, then stops.
  *
  * Usage: begin() once in setup() (after motor.begin()), update() on every
- * loop() pass, start(cycles) to run a spin up, cycles, then spin down. stop() 
+ * loop() pass, start(cycles) to run a spin up, cycles, then spin down. stop()
  * aborts immediately.
  */
 #ifndef GRINDER_H_
