@@ -1,7 +1,7 @@
 # Coffee Machine Design Project
 
 ![GitHub Release](https://img.shields.io/github/v/release/hautecoleture/seniorDesignController?display_name=release)
-[![STM32 Nucleo CI](https://github.com/hautecoleture/seniorDesignController/actions/workflows/platformio.yml/badge.svg)](https://github.com/hautecoleture/seniorDesignController/actions/workflows/platformio.yml)
+[![build](https://github.com/hautecoleture/seniorDesignController/actions/workflows/platformio.yml/badge.svg)](https://github.com/hautecoleture/seniorDesignController/actions/workflows/platformio.yml)
 
 Firmware for the one-touch coffee grinder subassembly built for ME 574
 (Applied Engineering Design) at Kansas State University. It runs on an
