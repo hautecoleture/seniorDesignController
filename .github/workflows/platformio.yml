@@ -1,4 +1,4 @@
-name: STM32 Nucleo CI
+name: build
 
 on:
   push:
