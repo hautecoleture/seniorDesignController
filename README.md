@@ -1,5 +1,10 @@
 # Coffee Machine Design Project
 
+![GitHub Release](https://img.shields.io/github/v/release/hautecoleture/seniorDesignController?display_name=release)
+[![build](https://github.com/hautecoleture/seniorDesignController/actions/workflows/platformio.yml/badge.svg)](https://github.com/hautecoleture/seniorDesignController/actions/workflows/platformio.yml)
+![GitHub License](https://img.shields.io/github/license/hautecoleture/seniorDesignController)
+
+
 Firmware for the one-touch coffee grinder subassembly built for ME 574
 (Applied Engineering Design) at Kansas State University. It runs on an
 STM32 NUCLEO-G474RE and is a modular, non-blocking rewrite of the
@@ -13,7 +18,7 @@ single-file Arduino UNO sketch used during prototyping.
 - **Filter flip:** a servo flips and shakes the filter to dump grounds.
 - **User input:** an EC11 rotary encoder with push switch for menu
   navigation and selection.
-- **Display:** a 16x2 character LCD *(in progress)*.
+- **Display:** a 16x2 character LCD.
 
 ## Hardware
 
@@ -27,20 +32,6 @@ single-file Arduino UNO sketch used during prototyping.
 | Tower Pro [MG90S Servo](https://towerpro.com.tw/product/mg90s-3/) | Filter flip |
 | EC11 rotary encoder (manufacturer unknown; closest match: [Bourns PEC11L](https://www.bourns.com/docs/Product-Datasheets/PEC11L.pdf)) | User input |
 | TINSHARP [TC1602A-01T 16x2 LCD](https://cdn-shop.adafruit.com/datasheets/TC1602A-01T.pdf) | Display |
-
-### Pin assignments
-
-Defined in `include/Pins.h`.
-
-| Signal | Pin | Header |
-|---|---|---|
-| Motor PWM | PB3 | CN10-31 |
-| Motor A | PB5 | CN10-29 |
-| Motor B | PA10 | CN10-33 |
-| Servo | PC11 | CN7-2 |
-| Encoder A | PB12 | CN10-16 |
-| Encoder B | PB11 | CN10-18 |
-| Encoder switch | PB1 | CN10-24 |
 
 ## Building and uploading
 
