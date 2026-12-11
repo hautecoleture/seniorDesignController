@@ -1,7 +1,7 @@
 # Coffee Machine Design Project
 
 ![GitHub Release](https://img.shields.io/github/v/release/hautecoleture/seniorDesignController?display_name=release)
-[![build](https://github.com/hautecoleture/seniorDesignController/actions/workflows/platformio.yml/badge.svg)](https://github.com/hautecoleture/seniorDesignController/actions/workflows/platformio.yml)
+[![build](https://github.com/hautecoleture/seniorDesignController/actions/workflows/platformio.yml/badge.svg?branch=main)](https://github.com/hautecoleture/seniorDesignController/actions/workflows/platformio.yml)
 ![GitHub License](https://img.shields.io/github/license/hautecoleture/seniorDesignController)
 
 ![An image of the coffee machine assembly](./img/finalAssem.PNG)
