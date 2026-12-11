@@ -4,7 +4,7 @@
 [![build](https://github.com/hautecoleture/seniorDesignController/actions/workflows/platformio.yml/badge.svg)](https://github.com/hautecoleture/seniorDesignController/actions/workflows/platformio.yml)
 ![GitHub License](https://img.shields.io/github/license/hautecoleture/seniorDesignController)
 
-![An image of the coffee machine assembly](./img/finalAssem.png)
+![An image of the coffee machine assembly](./img/finalAssem.PNG)
 
 Firmware for the one-touch coffee grinder subassembly built for ME 574
 (Applied Engineering Design) at Kansas State University. It runs on an
